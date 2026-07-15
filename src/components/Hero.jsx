@@ -75,7 +75,7 @@ function ApiTerminal() {
           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
           <span className="ml-3 font-mono text-xs text-muted">api.parvej.dev — zsh</span>
         </div>
-        <div className="p-5 font-mono text-[13px] leading-relaxed min-h-[230px]">
+        <div className="p-4 sm:p-5 font-mono text-[12px] sm:text-[13px] leading-relaxed min-h-[230px]">
           <p className="text-muted">
             <span className="text-teal-400">$</span> curl -X GET /api/v1/developer
           </p>

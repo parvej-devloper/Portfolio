@@ -1,4 +1,5 @@
 // src/components/GithubActivity.jsx
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { FiGithub } from 'react-icons/fi';
 import { personal } from '../data/portfolioData';
@@ -22,6 +23,14 @@ function intensity(value) {
 
 export default function GithubActivity() {
   const cells = Array.from({ length: WEEKS * DAYS }, (_, i) => seededRandom(i * 12.9898 + 4));
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (containerRef.current) {
+      // Scroll to the end (most recent commits) on mount so mobile users see active stats first
+      containerRef.current.scrollLeft = containerRef.current.scrollWidth;
+    }
+  }, []);
 
   return (
     <section className="section !py-16">
@@ -47,7 +56,10 @@ export default function GithubActivity() {
           </a>
         </div>
 
-        <div className="overflow-x-auto">
+        <div
+          ref={containerRef}
+          className="overflow-x-auto custom-scrollbar scroll-smooth"
+        >
           <div
             className="grid gap-[3px] min-w-[640px]"
             style={{ gridTemplateColumns: `repeat(${WEEKS}, minmax(0,1fr))`, gridTemplateRows: `repeat(${DAYS}, 1fr)` }}
@@ -68,14 +80,19 @@ export default function GithubActivity() {
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 mt-4 text-xs text-muted">
-          <span>Less</span>
-          <span className="h-3 w-3 rounded-[2px] bg-white/[0.05]" />
-          <span className="h-3 w-3 rounded-[2px] bg-teal-700/40" />
-          <span className="h-3 w-3 rounded-[2px] bg-teal-500/60" />
-          <span className="h-3 w-3 rounded-[2px] bg-teal-400/80" />
-          <span className="h-3 w-3 rounded-[2px] bg-teal-400" />
-          <span>More</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 mt-4 text-xs text-muted">
+          <span className="text-muted/40 md:hidden animate-pulse">
+            ← Swipe to view older activity
+          </span>
+          <div className="flex items-center gap-2 ml-auto">
+            <span>Less</span>
+            <span className="h-3 w-3 rounded-[2px] bg-white/[0.05]" />
+            <span className="h-3 w-3 rounded-[2px] bg-teal-700/40" />
+            <span className="h-3 w-3 rounded-[2px] bg-teal-500/60" />
+            <span className="h-3 w-3 rounded-[2px] bg-teal-400/80" />
+            <span className="h-3 w-3 rounded-[2px] bg-teal-400" />
+            <span>More</span>
+          </div>
         </div>
       </motion.div>
     </section>
